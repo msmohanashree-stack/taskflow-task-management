@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow - Task Manager</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- ============ AUTH VIEW ============ -->
+  <main id="auth-view" class="auth-wrap" hidden>
+    <section class="card auth-card">
+      <h1>TaskFlow</h1>
+      <p class="muted">Create, update and track your tasks.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="login" role="tab" type="button">Login</button>
+        <button class="tab" data-mode="register" role="tab" type="button">Register</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <label>Username
+          <input id="auth-username" autocomplete="username" required>
+          <small class="field-error" data-for="username"></small>
+        </label>
+        <label>Password
+          <input id="auth-password" type="password" autocomplete="current-password" required>
+          <small class="field-error" data-for="password"></small>
+        </label>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <button class="btn primary block" id="auth-submit" type="submit">Login</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ APP VIEW ============ -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand">TaskFlow</div>
+      <div class="topbar-right">
+        <span id="live-dot" class="live" title="Real-time connection">Offline</span>
+        <span id="user-label" class="muted"></span>
+        <button id="logout-btn" class="btn ghost small" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats" id="stats"></section>
+
+      <section class="toolbar">
+        <input id="search" type="search" placeholder="Search tasks...">
+        <select id="filter-priority" aria-label="Filter by priority">
+          <option value="">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <label id="scope-wrap" class="check" hidden>
+          <input type="checkbox" id="scope-all"> All users (admin)
+        </label>
+        <button id="new-task-btn" class="btn primary" type="button">+ New Task</button>
+      </section>
+
+      <section class="board">
+        <div class="column" data-status="todo">
+          <h2>To Do <span class="count" id="count-todo">0</span></h2>
+          <div class="list" id="list-todo"></div>
+        </div>
+        <div class="column" data-status="in_progress">
+          <h2>In Progress <span class="count" id="count-in_progress">0</span></h2>
+          <div class="list" id="list-in_progress"></div>
+        </div>
+        <div class="column" data-status="done">
+          <h2>Done <span class="count" id="count-done">0</span></h2>
+          <div class="list" id="list-done"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ TASK DIALOG ============ -->
+  <dialog id="task-dialog">
+    <form id="task-form" novalidate>
+      <h2 id="dialog-title">New Task</h2>
+      <label>Title
+        <input id="f-title" maxlength="120" required>
+        <small class="field-error" data-for="title"></small>
+      </label>
+      <label>Description
+        <textarea id="f-description" rows="3" maxlength="2000"></textarea>
+      </label>
+      <div class="row">
+        <label>Status
+          <select id="f-status">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="f-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Due date
+          <input id="f-due" type="date">
+          <small class="field-error" data-for="due_date"></small>
+        </label>
+      </div>
+      <p id="task-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn" class="btn ghost">Cancel</button>
+        <button type="submit" id="save-btn" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
